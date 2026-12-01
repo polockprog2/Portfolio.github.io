@@ -1,6 +1,8 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FiX, FiClock, FiCalendar, FiArrowRight, FiUser } from "react-icons/fi";
+import Card3D from "./Card3D";
+import SectionHeader from "./SectionHeader";
 
 const blogs = [
   {
@@ -95,17 +97,24 @@ Static code checks cannot catch visual misalignment, overlapping text, or layout
 const BlogSection = () => {
   const [selectedBlog, setSelectedBlog] = useState(null);
 
+  useEffect(() => {
+    if (!selectedBlog) return;
+    const handleEsc = (e) => {
+      if (e.key === "Escape") setSelectedBlog(null);
+    };
+    window.addEventListener("keydown", handleEsc);
+    return () => window.removeEventListener("keydown", handleEsc);
+  }, [selectedBlog]);
+
   return (
     <section className="flex flex-col gap-10">
-      <div className="flex flex-col gap-4">
-        <div className="flex flex-col gap-2">
-          <h2 className="text-3xl font-black tracking-tight uppercase">Latest Thoughts</h2>
-          <div className="w-20 h-1.5 bg-rose-500 rounded-full" />
-        </div>
-        <p className="text-slate-400 max-w-xl leading-relaxed">
-          Deep dives into engineering challenges, testing frameworks, and interactive web architecture.
-        </p>
-      </div>
+      <SectionHeader
+        index="07"
+        eyebrow="Engineering Notes"
+        title="Latest Thoughts"
+        accentClass="bg-rose-500"
+        description="Deep dives into engineering challenges, testing frameworks, and interactive web architecture."
+      />
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {blogs.map((blog, idx) => (
@@ -115,41 +124,45 @@ const BlogSection = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: idx * 0.1 }}
-            whileHover={{ y: -6, borderColor: "rgba(255,255,255,0.12)" }}
-            onClick={() => setSelectedBlog(blog)}
-            className="group relative flex flex-col justify-between p-8 h-[300px] ultra-glass rounded-3xl border border-white/5 overflow-hidden transition-all duration-500 cursor-pointer"
           >
-            {/* Shimmer overlay */}
-            <div className="absolute inset-0 bg-gradient-to-b from-white/5 to-transparent pointer-events-none opacity-50" />
+            <Card3D
+              maxTilt={10}
+              scaleOnHover={1.02}
+              onClick={() => setSelectedBlog(blog)}
+              className="group flex flex-col justify-between p-8 h-[300px] ultra-glass card-3d-edge rounded-3xl border border-white/10 hover:border-cyan-400/30 overflow-hidden transition-colors duration-500 cursor-pointer"
+            >
+              {/* Shimmer overlay */}
+              <div className="absolute inset-0 bg-gradient-to-b from-white/5 to-transparent pointer-events-none opacity-50" />
 
-            <div className="flex flex-col gap-4">
-              <div className="flex items-center justify-between">
-                <span className={`text-[9px] font-black tracking-[0.2em] uppercase px-3 py-1 rounded-lg border ${blog.color}`}>
-                  {blog.topic}
-                </span>
-                <span className="text-[9px] font-black tracking-widest text-slate-500 uppercase flex items-center gap-1.5">
-                  <FiClock className="w-3 h-3" />
-                  {blog.readTime}
-                </span>
+              <div style={{ transform: "translateZ(26px)" }} className="flex flex-col gap-4">
+                <div className="flex items-center justify-between">
+                  <span className={`text-[9px] font-black tracking-[0.2em] uppercase px-3 py-1 rounded-lg border ${blog.color}`}>
+                    {blog.topic}
+                  </span>
+                  <span className="text-[9px] font-black tracking-widest text-slate-500 uppercase flex items-center gap-1.5">
+                    <FiClock className="w-3 h-3" />
+                    {blog.readTime}
+                  </span>
+                </div>
+
+                <h3 className="text-lg font-black text-white group-hover:text-cyan-400 transition-colors duration-300 leading-snug line-clamp-3">
+                  {blog.title}
+                </h3>
               </div>
 
-              <h3 className="text-lg font-black text-white group-hover:text-cyan-400 transition-colors duration-300 leading-snug line-clamp-3">
-                {blog.title}
-              </h3>
-            </div>
+              <div style={{ transform: "translateZ(18px)" }} className="flex flex-col gap-4 mt-auto">
+                <p className="text-slate-400 text-xs font-medium leading-relaxed line-clamp-3">
+                  {blog.description}
+                </p>
 
-            <div className="flex flex-col gap-4 mt-auto">
-              <p className="text-slate-400 text-xs font-medium leading-relaxed line-clamp-3">
-                {blog.description}
-              </p>
-
-              <div className="flex justify-between items-center pt-3 border-t border-white/5 text-[9px] font-black tracking-widest text-slate-500 uppercase">
-                <span className="flex items-center gap-1.5"><FiCalendar className="w-3 h-3" />{blog.date}</span>
-                <span className="text-white group-hover:text-cyan-400 flex items-center gap-1 transition-colors duration-300">
-                  Read Article <FiArrowRight className="w-3 h-3 transition-transform duration-300 group-hover:translate-x-1" />
-                </span>
+                <div className="flex justify-between items-center pt-3 border-t border-white/5 text-[9px] font-black tracking-widest text-slate-500 uppercase">
+                  <span className="flex items-center gap-1.5"><FiCalendar className="w-3 h-3" />{blog.date}</span>
+                  <span className="text-white group-hover:text-cyan-400 flex items-center gap-1 transition-colors duration-300">
+                    Read Article <FiArrowRight className="w-3 h-3 transition-transform duration-300 group-hover:translate-x-1" />
+                  </span>
+                </div>
               </div>
-            </div>
+            </Card3D>
           </motion.div>
         ))}
       </div>

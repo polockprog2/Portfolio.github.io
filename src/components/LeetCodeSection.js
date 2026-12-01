@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { FiExternalLink, FiRefreshCw, FiAlertCircle, FiCode } from "react-icons/fi";
+import Card3D from "./Card3D";
+import SectionHeader from "./SectionHeader";
 
 const LC_USER = "polockprog2";
 const API_URL = `https://leetcode-api-faisalshohag.vercel.app/${LC_USER}`;
@@ -93,29 +95,28 @@ const LeetCodeSection = () => {
 
   return (
     <section className="flex flex-col gap-10">
-      <div className="flex flex-col gap-4">
-        <div className="flex flex-col gap-2">
-          <h2 className="text-3xl font-black tracking-tight uppercase">LeetCode Journey</h2>
-          <div className="w-20 h-1.5 bg-amber-500 rounded-full" />
-        </div>
-        <div className="flex items-center justify-between gap-4 flex-wrap">
-          <p className="text-slate-400 max-w-xl leading-relaxed">
-            Real-time problem-solving stats pulled from my LeetCode profile — solved counts, consistency, and recent accepted submissions.
-          </p>
+      <SectionHeader
+        index="06"
+        eyebrow="Algorithmic Consistency"
+        title="LeetCode Journey"
+        accentClass="bg-amber-500"
+        description="Real-time problem-solving stats pulled from my LeetCode profile — solved counts, consistency, and recent accepted submissions."
+        action={
           <button
+            type="button"
             onClick={loadStats}
-            className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-slate-500 hover:text-amber-400 transition-colors duration-300"
+            className="inline-flex items-center gap-2 px-4 py-2.5 glass-card border border-white/10 rounded-xl text-[10px] font-black uppercase tracking-widest text-slate-300 hover:text-amber-400 hover:border-amber-400/35 transition-all duration-300"
           >
-            <FiRefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} />
+            <FiRefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin text-amber-400" : ""}`} />
             Refresh
           </button>
-        </div>
-      </div>
+        }
+      />
 
       {loading && (
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
           {[0, 1, 2, 3].map((i) => (
-            <div key={i} className="h-28 glass-card rounded-[2rem] border-white/5 animate-pulse" />
+            <div key={i} className="h-28 shimmer-bg rounded-[2rem] border border-white/10" />
           ))}
         </div>
       )}
@@ -136,7 +137,7 @@ const LeetCodeSection = () => {
       {!loading && !error && data && (
         <div className="flex flex-col gap-6">
           {/* Core Stats Overview */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
             {[
               { label: "Problems Solved", value: data.totalSolved, sub: `of ${data.totalQuestions}` },
               { label: "Global Ranking", value: `#${ranking}`, sub: "worldwide" },
@@ -149,14 +150,17 @@ const LeetCodeSection = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: idx * 0.06 }}
-                whileHover={{ y: -5 }}
-                className="glass-card rounded-[2rem] p-6 border-white/5 flex flex-col justify-between gap-4"
               >
-                <span className="text-[10px] font-black uppercase tracking-widest text-slate-500">{stat.label}</span>
-                <div className="flex flex-col gap-1">
-                  <span className="text-3xl font-black text-white font-space">{stat.value}</span>
-                  <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">{stat.sub}</span>
-                </div>
+                <Card3D
+                  maxTilt={10}
+                  className="glass-card card-3d-edge rounded-[2rem] p-6 border border-white/10 flex flex-col justify-between gap-4"
+                >
+                  <span style={{ transform: "translateZ(14px)" }} className="text-[10px] font-black uppercase tracking-widest text-slate-400">{stat.label}</span>
+                  <div style={{ transform: "translateZ(24px)" }} className="flex flex-col gap-1">
+                    <span className="text-3xl font-black text-white font-space">{stat.value}</span>
+                    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">{stat.sub}</span>
+                  </div>
+                </Card3D>
               </motion.div>
             ))}
           </div>

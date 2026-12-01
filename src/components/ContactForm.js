@@ -1,13 +1,26 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FiCheckCircle, FiAlertCircle } from "react-icons/fi";
+import { FiCheckCircle, FiAlertCircle, FiMail, FiCopy, FiCheck } from "react-icons/fi";
 import Magnetic from "./Magnetic";
+import SectionHeader from "./SectionHeader";
+
+const EMAIL = "samirislampolock18@gmail.com";
 
 const ContactForm = () => {
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSent, setIsSent] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = () => {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(EMAIL).then(() => {
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      });
+    }
+  };
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -46,23 +59,41 @@ const ContactForm = () => {
   };
 
   return (
-    <section className="flex flex-col gap-12">
-      <div className="flex flex-col gap-4">
-        <div className="flex flex-col gap-2">
-          <h2 className="text-3xl font-black tracking-tight uppercase">Let's Connect</h2>
-          <div className="w-20 h-1.5 bg-cyan-400 rounded-full" />
-        </div>
-        <p className="text-slate-400 max-w-2xl leading-relaxed">
-          I'm currently open to new opportunities and collaborations. Whether you have a question or just want to say hi, I'll try my best to get back to you!
-        </p>
-      </div>
+    <section className="flex flex-col gap-10">
+      <SectionHeader
+        index="08"
+        eyebrow="Direct Signal"
+        title="Let's Connect"
+        accentClass="bg-cyan-400"
+        description="I'm currently open to new opportunities and collaborations. Whether you have a question or just want to say hi, I'll try my best to get back to you!"
+        action={
+          <div className="flex items-center gap-2">
+            <a
+              href={`mailto:${EMAIL}`}
+              className="inline-flex items-center gap-2 px-4 py-2.5 glass-card border border-white/10 rounded-xl text-[10px] font-black uppercase tracking-widest text-slate-200 hover:border-cyan-400/40 hover:text-cyan-300 transition-all"
+            >
+              <FiMail className="w-3.5 h-3.5 text-cyan-400" />
+              Direct Email
+            </a>
+            <button
+              type="button"
+              onClick={handleCopy}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 glass-card border border-white/10 rounded-xl text-[10px] font-black uppercase tracking-widest text-slate-300 hover:border-cyan-400/40 hover:text-white transition-all"
+              title={EMAIL}
+            >
+              {copied ? <FiCheck className="w-3.5 h-3.5 text-emerald-400" /> : <FiCopy className="w-3.5 h-3.5" />}
+              {copied ? "Copied" : "Copy"}
+            </button>
+          </div>
+        }
+      />
 
       <motion.div
         initial={{ opacity: 0, scale: 0.98 }}
         whileInView={{ opacity: 1, scale: 1 }}
         viewport={{ once: true }}
         transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-        className="ultra-glass rounded-[3rem] p-10 md:p-16 border border-white/5 shadow-2xl relative overflow-hidden group min-h-[500px] flex items-center"
+        className="ultra-glass card-3d-edge rounded-[3rem] p-8 sm:p-10 md:p-14 border border-white/10 shadow-2xl relative overflow-hidden group min-h-[480px] flex items-center"
       >
         {/* Animated Internal Glow */}
         <div className="absolute top-[-20%] right-[-10%] w-[50%] h-[50%] bg-cyan-500/10 blur-[120px] rounded-full animate-pulse-slow pointer-events-none" />

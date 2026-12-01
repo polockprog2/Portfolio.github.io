@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { FiExternalLink, FiGitCommit, FiGitPullRequest, FiGithub, FiRefreshCw, FiAlertCircle } from "react-icons/fi";
+import SectionHeader from "./SectionHeader";
 
 const GH_USER = "polockprog2";
 
@@ -189,31 +190,30 @@ const DailyProgress = () => {
 
   return (
     <section className="flex flex-col gap-10">
-      <div className="flex flex-col gap-4">
-        <div className="flex flex-col gap-2">
-          <h2 className="text-3xl font-black tracking-tight uppercase">Daily Progress</h2>
-          <div className="w-20 h-1.5 bg-cyan-500 rounded-full" />
-        </div>
-        <div className="flex items-center justify-between gap-4 flex-wrap">
-          <p className="text-slate-400 max-w-xl leading-relaxed">
-            Live feed of my recent GitHub activity — commits, pull requests, issues, and more, straight from my profile.
-          </p>
+      <SectionHeader
+        index="05"
+        eyebrow="Live Activity Feed"
+        title="Daily Progress"
+        accentClass="bg-cyan-500"
+        description="Live feed of my recent GitHub activity — commits, pull requests, issues, and more, straight from my profile."
+        action={
           <button
+            type="button"
             onClick={loadEvents}
-            className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-slate-500 hover:text-cyan-400 transition-colors duration-300"
+            className="inline-flex items-center gap-2 px-4 py-2.5 glass-card border border-white/10 rounded-xl text-[10px] font-black uppercase tracking-widest text-slate-300 hover:text-cyan-400 hover:border-cyan-400/35 transition-all duration-300"
           >
-            <FiRefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} />
+            <FiRefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin text-cyan-400" : ""}`} />
             Refresh
           </button>
-        </div>
-      </div>
+        }
+      />
 
-      <div className="glass-card rounded-[2.5rem] p-6 md:p-8 border-white/5 overflow-hidden">
-        <div className="max-h-[560px] overflow-y-auto pr-2 flex flex-col gap-8">
+      <div className="glass-card card-3d-edge rounded-[2.5rem] p-6 md:p-8 border border-white/10 overflow-hidden">
+        <div className="max-h-[540px] overflow-y-auto pr-2 flex flex-col gap-8">
           {loading && (
             <>
               {[0, 1, 2, 3].map((i) => (
-                <div key={i} className="h-28 glass-card rounded-3xl border-white/5 animate-pulse" />
+                <div key={i} className="h-28 shimmer-bg rounded-3xl border border-white/10" />
               ))}
             </>
           )}
